@@ -6,8 +6,7 @@ Snapshot the content hashes of a directory so another run can detect missing, ex
 
 ```sh
 mkdir -p data
-printf 'example data
-' > data/sample.txt
+printf 'example data\n' > data/sample.txt
 python hash_manifest.py create ./data > snapshot.json
 python hash_manifest.py verify ./data snapshot.json
 ```
@@ -15,8 +14,7 @@ python hash_manifest.py verify ./data snapshot.json
 The snapshot is a JSON map of relative POSIX paths to SHA-256 digests. Verification returns valid plus added, missing and changed filename lists.
 
 ```sh
-printf 'updated
-' > data/sample.txt
+printf 'updated\n' > data/sample.txt
 python hash_manifest.py verify ./data snapshot.json
 ```
 
